@@ -117,6 +117,14 @@ Simplifications in this build, to revisit: buyers need an account (guest checkou
 
 Honest timeline for evening work: 4 to 6 months to a private beta, not 8 to 12 weeks.
 
+## I. Pre-launch waitlist (7 Dec 2026)
+
+- Visitors see one "Join the waitlist" button instead of "Log in" and "Join to Buy / Sell / Promote". The same applies to the hero button, the how-it-works guide buttons, and the footer's sign-up links.
+- The old buttons are hidden, not deleted. One switch brings them back: `waitlistMode` in `lib/site.ts`. The /login and /signup pages still work for anyone with the link, so test accounts keep working.
+- The popup asks what they want to do (sell, promote, buy), their name, their email, and an optional note about their product. Entries go to the `waitlist` table (migration 0009). Signing up twice with the same email updates the entry instead of duplicating it.
+- Only admins can read the list. Visitors can only add to it, through `join_waitlist()`. This is the one database function deliberately callable by anonymous visitors.
+- A hidden trap field quietly drops simple bots. There is no rate limit yet, so a determined spammer could still fill the list. Add one before promoting the link widely.
+
 ## H. Still open
 
 1. Business registration and GST status.

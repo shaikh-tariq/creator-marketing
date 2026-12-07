@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { signOut } from "@/app/(auth)/actions";
 import { roleHome, type Profile, type Role } from "@/lib/auth";
-import { liveHubs, site } from "@/lib/site";
+import { liveHubs, site, waitlistMode } from "@/lib/site";
 import { NavLink, SubmitButton } from "./client-bits";
 import { Avatar, buttonClass, Container } from "./ui";
+import { WaitlistButton } from "./waitlist";
 
 type Item = { href: string; label: string; exact?: boolean };
 
@@ -90,6 +91,8 @@ export function SiteHeader({ profile }: { profile: Profile | null }) {
                 <SubmitButton className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-ink-soft transition-all hover:bg-paper-deep hover:text-ink active:scale-[0.97]">Log out</SubmitButton>
               </form>
             </>
+          ) : waitlistMode ? (
+            <WaitlistButton className={buttonClass("primary", "min-h-10 px-5")} />
           ) : (
             <>
               <NavLink href="/login">Log in</NavLink>
@@ -105,8 +108,15 @@ export function SiteHeader({ profile }: { profile: Profile | null }) {
           )}
         </div>
 
+        {/* While the waitlist is on, visitors on phones get the waitlist button instead of a menu. */}
+        {!profile && waitlistMode ? (
+          <div className="lg:hidden">
+            <WaitlistButton className={buttonClass("primary", "min-h-10 px-4")} />
+          </div>
+        ) : null}
+
         {/* Mobile menu: opens without any JavaScript */}
-        <details className="group lg:hidden">
+        <details className={`group lg:hidden ${!profile && waitlistMode ? "hidden" : ""}`}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full border border-line bg-card px-4 text-sm shadow-sm [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Menu</span>
             <span className="hidden group-open:inline">Close</span>

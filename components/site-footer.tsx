@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Profile, Role } from "@/lib/auth";
-import { hubs, launchSettings, liveHubs, site } from "@/lib/site";
+import { hubs, launchSettings, liveHubs, site, waitlistMode } from "@/lib/site";
 import { Container } from "./ui";
 
 type Column = { title: string; links: { href: string; label: string; note?: string }[] };
@@ -22,8 +22,8 @@ const guestColumns: Column[] = [
     links: [
       { href: "/sell", label: "Sell your products" },
       { href: "/promote", label: "Promote & earn" },
-      { href: "/signup", label: "Create account" },
-      { href: "/login", label: "Log in" },
+      // Hidden while the waitlist is on (see waitlistMode in lib/site.ts).
+      ...(waitlistMode ? [] : [{ href: "/signup", label: "Create account" }, { href: "/login", label: "Log in" }]),
     ],
   },
   policies,

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { waitlistMode } from "@/lib/site";
+import { WaitlistButton } from "./waitlist";
 
 // The animated "how it works" guide on the home page.
 // Pick a role, and the steps play one after another with a small animated screen for each.
@@ -168,12 +170,20 @@ export function PipelineGuide() {
       </div>
 
       <div className="mt-10 text-center">
-        <Link
-          href={track.cta.href}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 text-base font-medium text-white shadow-sm transition-all hover:-translate-y-px active:scale-[0.97]"
-        >
-          {track.cta.label} →
-        </Link>
+        {/* While the waitlist is on, the seller and influencer buttons open the waitlist instead of sign-up. */}
+        {waitlistMode && track.id !== "buyer" ? (
+          <WaitlistButton
+            label="Join the waitlist →"
+            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-ink px-7 text-base font-medium text-white shadow-sm transition-all hover:-translate-y-px active:scale-[0.97]"
+          />
+        ) : (
+          <Link
+            href={track.cta.href}
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 text-base font-medium text-white shadow-sm transition-all hover:-translate-y-px active:scale-[0.97]"
+          >
+            {track.cta.label} →
+          </Link>
+        )}
         <p className="mt-3 text-xs text-ink-soft">Figures in the guide are examples.</p>
       </div>
     </div>

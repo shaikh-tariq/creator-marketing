@@ -9,6 +9,11 @@ export const site = {
   supportEmail: "hello@creatormarketing.example", // TODO: replace once the domain is bought
 };
 
+// Pre-launch switch. While true, visitors see "Join the waitlist" instead of
+// "Log in" and "Join to Buy / Sell / Promote". Set to false to bring those back.
+// The pages (/login, /signup) still work for anyone who has the link.
+export const waitlistMode = true;
+
 export type Hub = {
   slug: string;
   name: string;

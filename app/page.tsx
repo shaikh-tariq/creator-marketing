@@ -3,7 +3,8 @@ import { Reveal } from "@/components/client-bits";
 import { PipelineGuide } from "@/components/pipeline-guide";
 import { SplitReceipt } from "@/components/split-receipt";
 import { ButtonLink, Container, Eyebrow, inputClass, buttonClass } from "@/components/ui";
-import { launchSettings, platforms } from "@/lib/site";
+import { WaitlistButton } from "@/components/waitlist";
+import { launchSettings, platforms, waitlistMode } from "@/lib/site";
 
 
 // The comparison table on the home page. Edit the wording here.
@@ -37,7 +38,11 @@ export default function HomePage() {
             every sale. You approve every post first.
           </p>
           <div className="rise mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "0.24s" }}>
-            <ButtonLink href="/signup" className="h-12 px-7 text-base">Join for free →</ButtonLink>
+            {waitlistMode ? (
+              <WaitlistButton className={buttonClass("primary", "h-12 px-7 text-base")} label="Join the waitlist →" />
+            ) : (
+              <ButtonLink href="/signup" className="h-12 px-7 text-base">Join for free →</ButtonLink>
+            )}
             <ButtonLink href="/search" variant="outline" className="h-12 px-7 text-base">Explore products</ButtonLink>
           </div>
         </Container>
