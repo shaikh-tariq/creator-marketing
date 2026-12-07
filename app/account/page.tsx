@@ -67,6 +67,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <Card className="mt-6">
         <h2 className="text-xl">Change password</h2>
         <form action={changePassword} className="mt-4 max-w-xl space-y-5">
+          <Field label="Current password" hint={<>Forgotten it? <Link href="/forgot-password" className="underline">Reset it by email</Link>.</>}>
+            <input name="current" type="password" required autoComplete="current-password" className={inputClass} />
+          </Field>
           <Field label="New password" hint="At least 8 characters.">
             <input name="password" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
           </Field>

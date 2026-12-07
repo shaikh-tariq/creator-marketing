@@ -121,7 +121,7 @@ export const inputClass =
 export const textareaClass =
   "mt-2 block w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm font-normal leading-relaxed outline-none focus:border-ink";
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+export function Field({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
   return (
     <label className="block text-sm font-medium">
       {label}

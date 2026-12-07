@@ -125,6 +125,22 @@ Honest timeline for evening work: 4 to 6 months to a private beta, not 8 to 12 w
 - Only admins can read the list. Visitors can only add to it, through `join_waitlist()`. This is the one database function deliberately callable by anonymous visitors.
 - A hidden trap field quietly drops simple bots. There is no rate limit yet, so a determined spammer could still fill the list. Add one before promoting the link widely.
 
+## J. Security review (7 Dec 2026)
+
+Fixed (migration 0010 and code):
+- `profile_names` let any signed-in user rename or delete anyone's profile, because the view was writable and ran with its owner's rights. It is now read-only and shows only id, name and photo. Never make it writable again.
+- `seller_profiles` was readable by anyone, including `gateway_account_id` and `kyc_status`. Visitors and other users now see only brand name, bio, GSTIN and verified.
+- Changing your password now needs your current password.
+- Browser security headers on every page: HTTPS only, no framing by other sites, no file-type guessing, limited referrer, no camera, microphone or location.
+- Unused table powers (truncate, trigger, references, visitor writes) removed as a second lock behind row-level security.
+
+Checked and fine: row-level security is on for every table; sellers cannot publish without admin approval; every database function checks who is calling; product downloads need a paid order and expire in 60 seconds; the packages the live site uses have no known vulnerabilities.
+
+Known and accepted for now:
+- While `settings.payments_mode` is 'test', any signed-in user can "buy" any product for free and download it. Switch it off before real sellers upload real products.
+- No rate limit on the waitlist or the server actions. Supabase limits login and sign-up attempts itself.
+- Leaked-password checking (HaveIBeenPwned) needs the Supabase Pro plan.
+
 ## H. Still open
 
 1. Business registration and GST status.

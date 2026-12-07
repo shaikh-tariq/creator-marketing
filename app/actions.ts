@@ -373,10 +373,15 @@ export async function saveAccount(fd: FormData) {
 }
 
 export async function changePassword(fd: FormData) {
-  const { supabase } = await ctx();
+  const { supabase, user } = await ctx();
+  const current = String(fd.get("current") ?? "");
   const password = String(fd.get("password") ?? "");
+  if (!current) back("/account", "error", "Enter your current password");
   if (password.length < 8) back("/account", "error", "Password needs at least 8 characters");
   if (password !== String(fd.get("confirm") ?? "")) back("/account", "error", "The two passwords do not match");
+  // Someone using a laptop that was left logged in must not be able to lock the owner out.
+  const { error: wrong } = await supabase.auth.signInWithPassword({ email: user.email ?? "", password: current });
+  if (wrong) back("/account", "error", "Your current password is not right");
   const { error } = await supabase.auth.updateUser({ password });
   if (error) back("/account", "error", error.message);
   back("/account", "ok", "Password changed");
