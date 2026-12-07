@@ -138,7 +138,13 @@ Checked and fine: row-level security is on for every table; sellers cannot publi
 
 Known and accepted for now:
 - While `settings.payments_mode` is 'test', any signed-in user can "buy" any product for free and download it. Switch it off before real sellers upload real products.
-- No rate limit on the waitlist or the server actions. Supabase limits login and sign-up attempts itself.
+- No rate limit on the other server actions; they all need a login, and Supabase limits login and sign-up attempts itself.
+
+Waitlist limit (migration 0011):
+- At most 5 sign-ups per internet address per hour, and 200 per hour across the whole site.
+- Only the website can add to the list: `join_waitlist()` needs the secret in the Vercel env var `WAITLIST_SECRET`, which must match `private.app_secrets` ('waitlist') in Supabase. If you ever change one, change the other, or the waitlist stops working.
+- Addresses are stored only as a one-way scramble and deleted after a day.
+- People behind one shared connection (an office, a college) share the 5-per-hour limit.
 - Leaked-password checking (HaveIBeenPwned) needs the Supabase Pro plan.
 
 ## H. Still open
